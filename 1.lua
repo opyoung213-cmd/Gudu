@@ -583,7 +583,7 @@ _G.SHKeyAuth = {
 local SHKeyAuth = _G.SHKeyAuth
 -- IMPORTANT: this secret is visible to anyone who gets this Lua file.
 -- Prefer server-to-server verification for a production distribution.
-local SHPanelSecretKey = "SHAYAN_OWNER_676900"
+local SHPanelSecretKey = "SHAYAN_OWNER_6769000"
 
 -- Keep source key-storage interface, but avoid writing access keys in plaintext
 -- into multiple Android filesystem paths. Credentials live only in this session.
