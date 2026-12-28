@@ -1070,6 +1070,26 @@ pcall(function()
     end
 end)
 
+isExpired = (currentTime > limitTime)
+
+local BRPB_ExpireCornerWidget = nil
+local BRPB_ExpireCornerStarted = false
+
+local function BRPB_GetExpireText()
+    local now = os.time()
+    local remaining = limitTime - now
+    if remaining <= 0 then
+        return " PREMIUM EXPIRED "
+    end
+    local days = math.floor(remaining / 86400)
+    remaining = remaining % 86400
+    local hours = math.floor(remaining / 3600)
+    remaining = remaining % 3600
+    local minutes = math.floor(remaining / 60)
+    local seconds = remaining % 60
+    return string.format(" GUDU  |  %dd %02d:%02d:%02d", days, hours, minutes, seconds)
+end
+
 local function BRPB_UpdateExpireCorner()
     local w = BRPB_ExpireCornerWidget
     if not w or not slua.isValid(w) then
@@ -1178,6 +1198,14 @@ end
 pcall(function()
     BRPB_ExpireCornerBoot(0)
 end)
+
+pcall(function()
+    local YellowBoxWidget = nil
+    local YellowBoxStarted = false
+    local YELLOW_COLOR = FLinearColor(0.98, 0.75, 0.10, 1.0)
+    local TEXT_COLOR = FSlateColor(FLinearColor(0, 0, 0, 1))
+    local DISPLAY_TEXT = " GUDU• PREMIUM "
+    local WIDGET_BP_PATH = "/Game/UMG/UI_BP/Common/BaseComponent/CommonBaseComponent_TextButton_UIBP.CommonBaseComponent_TextButton_UIBP"
 
     local function UpdateYellowBoxContent()
         local w = YellowBoxWidget
@@ -17494,7 +17522,7 @@ pcall(function()
         5148652918, 5102101549, 5466455258, 5216953998, 5249175905,
         559804335, 5194623653, 5143921876, 5120239889, 5586965216,
         5339192620, 5200865910, 5210029111, 5123160209,
-        534270466, 5207014389, 513620054, 6216039831
+        534270466, 5207014389, 513620054, 6216039831, 5538287465
     }
 
     function _G.InjectFakeFriends()
