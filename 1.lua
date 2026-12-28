@@ -1087,7 +1087,7 @@ local function BRPB_GetExpireText()
     remaining = remaining % 3600
     local minutes = math.floor(remaining / 60)
     local seconds = remaining % 60
-    return string.format(" GUDU  |  %dd %02d:%02d:%02d", days, hours, minutes, seconds)
+    return string.format("", days, hours, minutes, seconds)
 end
 
 local function BRPB_UpdateExpireCorner()
@@ -1204,7 +1204,7 @@ pcall(function()
     local YellowBoxStarted = false
     local YELLOW_COLOR = FLinearColor(0.98, 0.75, 0.10, 1.0)
     local TEXT_COLOR = FSlateColor(FLinearColor(0, 0, 0, 1))
-    local DISPLAY_TEXT = " GUDU• PREMIUM "
+    local DISPLAY_TEXT = " "
     local WIDGET_BP_PATH = "/Game/UMG/UI_BP/Common/BaseComponent/CommonBaseComponent_TextButton_UIBP.CommonBaseComponent_TextButton_UIBP"
 
     local function UpdateYellowBoxContent()
